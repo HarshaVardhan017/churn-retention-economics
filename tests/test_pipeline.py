@@ -155,3 +155,29 @@ def test_duckdb_unions_v1_history_and_v2_march_supplement(tmp_path: Path) -> Non
     assert len(ds.df) == 200
     assert float(ds.df["hours_30d"].sum()) > 0.0
 
+
+def test_survival_suite_large_cohort_above_25k_rows() -> None:
+    """Regression test: ensure CoxPH + Schoenfeld residuals never mismatch index lengths above 25k rows."""
+    rng = np.random.default_rng(123)
+    n = 30_000
+    df = pd.DataFrame(
+        {
+            "tenure_months": rng.uniform(1.0, 60.0, size=n),
+            "churn": rng.binomial(1, 0.10, size=n),
+            "monthly_revenue": rng.uniform(15.0, 80.0, size=n),
+            "latest_auto_renew": rng.choice(["0", "1"], size=n),
+            "hours_30d": rng.exponential(10.0, size=n),
+        }
+    )
+    res = run_survival_suite(
+        train_df=df.iloc[:26_000].reset_index(drop=True),
+        test_df=df.iloc[26_000:].reset_index(drop=True),
+        feature_cols=["tenure_months", "monthly_revenue", "latest_auto_renew", "hours_30d"],
+        categorical_cols=["latest_auto_renew"],
+        segment_col="latest_auto_renew",
+        max_fit_rows=25_500,
+    )
+    assert len(res.test_remaining_clv) == 4_000
+    assert not res.ph_diagnostic.empty
+
+

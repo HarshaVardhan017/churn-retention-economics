@@ -159,7 +159,9 @@ def plot_survival_and_clv(
     ax.legend(fontsize=8.2, loc="lower left")
 
     ax2 = axes[1]
-    ax2.hist(clv_values, bins=32, color="#2b5c8f", alpha=0.82, edgecolor="white")
+    clv_cap = float(np.percentile(clv_values, 99.0))
+    clv_plot = clv_values[clv_values <= max(clv_cap, 1.0)]
+    ax2.hist(clv_plot, bins=32, color="#2b5c8f", alpha=0.82, edgecolor="white")
     ax2.axvline(float(np.median(clv_values)), color="#d95f02", lw=2.0, linestyle="--", label=f"Median CLV = ${np.median(clv_values):,.0f}")
     ax2.axvline(float(np.mean(clv_values)), color="#1b9e77", lw=2.0, linestyle="-.", label=f"Mean CLV = ${np.mean(clv_values):,.0f}")
     ax2.set_title(f"CoxPH 36-Month Conditional Remaining CLV (Test C-index={c_index_test:.3f})")

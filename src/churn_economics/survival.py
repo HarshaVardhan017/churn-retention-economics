@@ -226,10 +226,9 @@ def run_survival_suite(
         }
     ).sort_values("z", key=lambda s: s.abs(), ascending=False)
 
-    # Schoenfeld residual rank-time correlation diagnostic (subsample to <= 25k rows if large)
-    sch_source = cox_train.iloc[: min(len(cox_train), 25_000)]
-    schoenfeld = cph.compute_residuals(sch_source, kind="schoenfeld")
-    event_times = sch_source.loc[schoenfeld.index, duration_col].to_numpy(dtype=float)
+    # Schoenfeld residual rank-time correlation diagnostic (lifelines requires matching cox_train length)
+    schoenfeld = cph.compute_residuals(cox_train, kind="schoenfeld")
+    event_times = cox_train.loc[schoenfeld.index, duration_col].to_numpy(dtype=float)
     ph_rows = []
     for col in schoenfeld.columns[:10]:
         rho, pval = spearmanr(event_times, schoenfeld[col].to_numpy(dtype=float))
