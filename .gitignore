@@ -1,0 +1,21 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Raw & large processed data (downloaded / generated reproducibly)
+data/raw/
+data/processed/
+*.parquet
+*.db
+*.duckdb
+
+# Build artifacts
+*.egg-info/
+dist/
+build/

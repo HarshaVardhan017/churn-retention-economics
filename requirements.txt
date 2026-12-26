@@ -1,0 +1,13 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+lightgbm>=4.3
+lifelines>=0.28
+shap>=0.45
+duckdb>=1.0
+matplotlib>=3.8
+seaborn>=0.13
+streamlit>=1.35
+requests>=2.31
+pytest>=8.0

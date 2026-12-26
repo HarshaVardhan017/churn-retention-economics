@@ -1,0 +1,4 @@
+policy,targeted_customers,targeted_share,empirical_lift,incremental_conversions,net_profit
+Causal Uplift (X-Learner: CATE >= $2/$45),9523,0.743984375,0.06696633596125584,637.7204173590394,9651.418781156772
+Naive Churn-Risk Targeting (same budget),9523,0.743984375,0.05627073705932657,535.866229015967,5067.980305718513
+Blanket Campaign (contact 100%),12800,1.0,0.06099273235038648,780.7069740849469,9531.813833822605

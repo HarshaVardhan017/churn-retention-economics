@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "churn-retention-economics"
+version = "0.1.0"
+description = "Cost-sensitive customer churn prediction, survival-based CLV, SHAP explainability, and causal uplift modeling on KKBox logs, Telco, and Hillstrom RCT."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "lightgbm>=4.3",
+    "lifelines>=0.28",
+    "shap>=0.45",
+    "duckdb>=1.0",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "streamlit>=1.35",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
