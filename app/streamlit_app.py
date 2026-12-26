@@ -75,17 +75,18 @@ def main() -> None:
     y_true = scored["churn"].to_numpy(dtype=int)
     p_hat = scored["churn_prob"].to_numpy(dtype=float)
     clv_i = scored["remaining_clv_36m"].to_numpy(dtype=float)
+    cohort_scale = float(track["n_test"]) / max(len(scored), 1)
 
-    # Live recomputation under sidebar parameters on held-out test set
+    # Live recomputation under sidebar parameters on held-out test set (scaled if >5k test slice)
     static_payoff = np.where(y_true == 1, r_save * (v_const - c_offer) - c_contact, -c_offer - c_contact)
     targeted_bayes = p_hat >= p_star
-    live_static_profit = float(np.sum(static_payoff[targeted_bayes]))
-    live_blanket_profit = float(np.sum(static_payoff))
+    live_static_profit = float(np.sum(static_payoff[targeted_bayes])) * cohort_scale
+    live_blanket_profit = float(np.sum(static_payoff)) * cohort_scale
 
     # Dynamic Survival-CLV targeting under heterogeneous customer CLV
     hetero_payoff = np.where(y_true == 1, r_save * (clv_i - c_offer) - c_contact, -c_offer - c_contact)
     enb_dynamic = p_hat * r_save * (clv_i - c_offer) - (1.0 - p_hat) * c_offer - c_contact
-    live_dynamic_clv_profit = float(np.sum(hetero_payoff[enb_dynamic > 0]))
+    live_dynamic_clv_profit = float(np.sum(hetero_payoff[enb_dynamic > 0])) * cohort_scale
 
     tab1, tab2, tab3, tab4 = st.tabs(
         [

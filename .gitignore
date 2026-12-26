@@ -11,9 +11,11 @@ venv/
 # Raw & large processed data (downloaded / generated reproducibly)
 data/raw/
 data/processed/
+_duckdb_tmp/
 *.parquet
 *.db
 *.duckdb
+*.7z
 
 # Build artifacts
 *.egg-info/

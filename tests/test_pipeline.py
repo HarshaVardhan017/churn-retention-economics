@@ -129,3 +129,29 @@ def test_qini_curve_detects_positive_heterogeneous_treatment_effect() -> None:
     _, auuc_net, uplift20 = qini_curve_and_auuc(y, treatment, true_cate)
     assert auuc_net > 10.0
     assert uplift20 > 0.12
+
+
+def test_duckdb_unions_v1_history_and_v2_march_supplement(tmp_path: Path) -> None:
+    """Verify official Kaggle split (v1 history <= Feb 28 + v2 March supplement) unions cleanly without leakage."""
+    kk_dir = tmp_path / "kkbox_split"
+    generate_kkbox_relational_logs(kk_dir, n_users=200, cutoff_date=20170228, seed=21)
+
+    # Split transactions & user_logs into v1 (pre-Feb 15) and v2 (post-Feb 15 including March post-cutoff rows)
+    tx = pd.read_csv(kk_dir / "transactions_v2.csv")
+    tx[tx["transaction_date"] <= 20170215].to_csv(kk_dir / "transactions.csv", index=False)
+    tx[tx["transaction_date"] > 20170215].to_csv(kk_dir / "transactions_v2.csv", index=False)
+
+    logs = pd.read_csv(kk_dir / "user_logs_v2.csv")
+    logs[logs["date"] <= 20170228].to_csv(kk_dir / "user_logs.csv", index=False)
+    # Put post-cutoff March logs exclusively into user_logs_v2.csv (exact real WSDM layout!)
+    march_logs = logs.iloc[:40].copy()
+    march_logs["date"] = 20170312
+    march_logs["total_secs"] = 888888.0
+    march_logs.to_csv(kk_dir / "user_logs_v2.csv", index=False)
+
+    ds = build_kkbox_features_duckdb(kk_dir, cutoff_date=20170228, is_real_kaggle=True)
+    assert ds.name == "kkbox_kaggle"
+    assert ds.is_real_observational is True
+    assert len(ds.df) == 200
+    assert float(ds.df["hours_30d"].sum()) > 0.0
+

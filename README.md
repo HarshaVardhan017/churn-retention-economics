@@ -1,5 +1,7 @@
 # Customer Churn, Survival-CLV & Causal Uplift Economics
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarshaVardhan017/churn-retention-economics/blob/main/notebooks/colab_kkbox_full_benchmark.ipynb)
+
 **From raw relational logs and churn probabilities to calibrated campaign profit, CoxPH survival-discounted Customer Lifetime Value (CLV), collinearity-aware SHAP explanations, and 64,000-customer RCT causal uplift targeting.**
 
 > Most churn projects stop at `"0.85 ROC-AUC"` or `"85% accuracy"` (on a dataset where predicting *nobody churns* already scores 73%–89%). Businesses do not pay for ROC-AUC — they pay for **the net profit of the retention campaign the model triggers**.
@@ -18,21 +20,23 @@ This repository combines four pillars that are usually siloed across separate pr
 ### 1. Observational Churn & Survival-CLV Tracks
 *(Assumed baseline unit economics: static retained value $V = \$500$, offer redemption cost $C_{\text{offer}} = \$50$, save rate $r_{\text{save}} = 30\% \implies$ theoretical Bayes cutoff $p^* = 27.03\%$. Thresholds were locked on the 20% validation split before touching the 20% test split.)*
 
+<!-- BENCHMARK_TABLE_START -->
 | Metric (Held-Out 20% Test Split) | Track A: Real IBM Telco (`n = 7,043`) | Track B: KKBox DuckDB Relational Logs (`n = 12,000`)* |
 | --- | --- | --- |
-| Base churn rate | **26.5%** | **11.5%** |
+| Base churn rate | **26.5%** | **11.6%** |
 | ROC-AUC / PR-AUC | **0.832** / **0.621** | **0.797** / **0.357** |
-| Calibration ECE (`selected` vs `class_weight="balanced"`) | **0.023** vs `0.137` (**6x lower error**) | **0.012** vs `0.252` (**20x lower error**) |
-| Validation-locked cutoff vs Bayes $p^*$ (`0.2703`) | **0.2723** (within 0.2 pp of Bayes $p^*$) | **0.3119** |
+| Calibration ECE (`selected` vs `class_weight="balanced"`) | **0.023** vs `0.137` (**6x lower error**) | **0.012** vs `0.252` (**21x lower error**) |
+| Validation-locked cutoff vs Bayes $p^*$ (`0.2703`) | **0.2723** | **0.3119** |
 | **Model-targeted campaign net profit** (90% bootstrap CI) | **+\$25,875** (`+$21,840` to `+$29,876`) | **+\$4,875** (`+$2,625` to `+$7,180`) |
 | Blanket "offer everyone" campaign (90% bootstrap CI) | **−\$1,260** (`−$6,440` to `+$3,920`) | **−\$68,755** (`−$73,380` to `−$63,945`) |
-| **Net profit swing vs blanket** | **+\$27,135** (**\$18.36 / customer scored**) | **+\$73,630** (**\$30.68 / customer swing**) |
-| Naive `class_weight="balanced"` profit at Bayes cutoff | +\$23,255 (−\$2,620 lost to over-targeting) | **−\$20,890** (catastrophic over-targeting) |
+| **Net profit swing vs blanket** | **+\$27,135** (**\$19.26 / test customer**) | **+\$73,630** (**\$30.68 / test customer**) |
+| Naive `class_weight="balanced"` profit at Bayes cutoff | +\$23,255 | **−\$20,890** |
 | 144-cell stress test (`offer_cost` $\times$ `save_rate`) | Profitable in **102/144**; beats blanket in **142/144** | Profitable in **71/144**; beats blanket in **142/144** |
 | **CoxPH Survival Held-Out C-Index** | **0.896** (median 36m CLV: **\$854**) | **0.834** (median 36m CLV: **\$801**) |
-| **Dynamic Survival-CLV targeting** vs uniform cutoff | **+\$65,166** vs +\$61,054 (**+\$4,111 gain**) | **+\$11,601** (heterogeneous CLV profit) |
+| **Dynamic Survival-CLV targeting** vs uniform cutoff | **+\$65,166** vs +\$61,054 | **+\$11,601** vs +\$11,730 |
 
-*\*Note on Track B data provenance: The official 30 GB Kaggle WSDM KKBox archive requires accepting competition rules on Kaggle. By default, Track B generates a schema-exact 4-table relational benchmark (`12,000` subscribers, `~85k` transactions, `~550k` daily listening log rows including post-cutoff March 2017 leakage traps) to exercise and test the out-of-core DuckDB SQL feature engine. Drop the official Kaggle CSVs into `data/raw/kkbox/` and re-run `python -m churn_economics.pipeline` to execute the exact same DuckDB pipeline on the full WSDM dataset.*
+*\*Note on Track B data provenance: Run [`notebooks/colab_kkbox_full_benchmark.ipynb`](notebooks/colab_kkbox_full_benchmark.ipynb) on Google Colab (click **Open in Colab** above) to stream and score the full 30 GB / ~970k-subscriber official Kaggle WSDM KKBox archive and automatically update this table.*
+<!-- BENCHMARK_TABLE_END -->
 
 ### 2. Real Causal Uplift Track — Kevin Hillstrom 64,000-Customer RCT
 *(Held-out 20% RCT test split, `n = 12,800`; observed randomized ATE = **+6.10 pp** on 2-week customer visit; campaign economics: \$2 outreach/voucher cost, \$45 re-engaged visit value $\implies$ break-even lift $\tau^* = +4.44\text{ pp}$.)*
@@ -64,6 +68,14 @@ On IBM Telco (26.5% churn), `class_weight="balanced"` predicts a **40.7% mean ch
 
 ### Real 64k RCT Causal Uplift: Qini Curves & Empirical Lift by CATE Quartile
 ![Hillstrom Uplift Qini](reports/figures/hillstrom_uplift_qini.png)
+
+<!-- KKBOX_FIGURES_START -->
+### WSDM KKBox Out-of-Core DuckDB Diagnostics
+![KKBox Calibration Audit](reports/figures/calibration_audit_kkbox_relational_benchmark.png)
+![KKBox Profit Curve](reports/figures/profit_curve_kkbox_relational_benchmark.png)
+![KKBox Survival and CLV](reports/figures/survival_and_clv_kkbox_relational_benchmark.png)
+![KKBox Feature Drivers](reports/figures/feature_drivers_kkbox_relational_benchmark.png)
+<!-- KKBOX_FIGURES_END -->
 
 ---
 

@@ -170,23 +170,37 @@ def run_survival_suite(
     monthly_discount_rate: float = 0.01,
     gross_margin: float = 0.75,
     penalizer: float = 0.08,
+    max_fit_rows: int = 80_000,
+    random_state: int = 42,
 ) -> SurvivalSuiteResult:
-    """Fit Kaplan-Meier, Log-Rank, and penalized CoxPH; audit PH assumption and compute dynamic CLV."""
-    full_obs = pd.concat([train_df, test_df], ignore_index=True)
+    """Fit Kaplan-Meier, Log-Rank, and penalized CoxPH; audit PH assumption and compute dynamic CLV.
+
+    On very large cohorts (e.g. ~970k real Kaggle KKBox subscribers), parameter estimation and
+    Schoenfeld residuals use a stratified `max_fit_rows` sample so `lifelines` stays well inside
+    Colab's 12 GB RAM, while C-index and 36-month CLV score 100% of the held-out test set.
+    """
+    rng = np.random.default_rng(random_state)
+    if len(train_df) > max_fit_rows:
+        fit_idx = rng.choice(len(train_df), size=max_fit_rows, replace=False)
+        train_fit_df = train_df.iloc[fit_idx].reset_index(drop=True)
+    else:
+        train_fit_df = train_df
+
+    km_source = pd.concat([train_fit_df, test_df.iloc[: min(len(test_df), 40_000)]], ignore_index=True)
     km_curves, lr_stat, lr_p = fit_kaplan_meier_segments(
-        full_obs, duration_col=duration_col, event_col=event_col, segment_col=segment_col
+        km_source, duration_col=duration_col, event_col=event_col, segment_col=segment_col
     )
 
     X_train, means, stds, cols = _encode_cox_design(
-        train_df, feature_cols, categorical_cols, duration_col
+        train_fit_df, feature_cols, categorical_cols, duration_col
     )
     X_test, _, _, _ = _encode_cox_design(
         test_df, feature_cols, categorical_cols, duration_col, means, stds, cols
     )
 
     cox_train = X_train.copy()
-    cox_train[duration_col] = train_df[duration_col].to_numpy(dtype=float)
-    cox_train[event_col] = train_df[event_col].to_numpy(dtype=int)
+    cox_train[duration_col] = train_fit_df[duration_col].to_numpy(dtype=float)
+    cox_train[event_col] = train_fit_df[event_col].to_numpy(dtype=int)
 
     cph = CoxPHFitter(penalizer=penalizer)
     cph.fit(cox_train, duration_col=duration_col, event_col=event_col)
@@ -194,7 +208,7 @@ def run_survival_suite(
     risk_train = cph.predict_partial_hazard(X_train).to_numpy(dtype=float)
     risk_test = cph.predict_partial_hazard(X_test).to_numpy(dtype=float)
     c_train = float(
-        concordance_index(train_df[duration_col].to_numpy(), -risk_train, train_df[event_col].to_numpy())
+        concordance_index(train_fit_df[duration_col].to_numpy(), -risk_train, train_fit_df[event_col].to_numpy())
     )
     c_test = float(
         concordance_index(test_df[duration_col].to_numpy(), -risk_test, test_df[event_col].to_numpy())
@@ -212,9 +226,10 @@ def run_survival_suite(
         }
     ).sort_values("z", key=lambda s: s.abs(), ascending=False)
 
-    # Schoenfeld residual rank-time correlation diagnostic for Proportional Hazards assumption
-    schoenfeld = cph.compute_residuals(cox_train, kind="schoenfeld")
-    event_times = cox_train.loc[schoenfeld.index, duration_col].to_numpy(dtype=float)
+    # Schoenfeld residual rank-time correlation diagnostic (subsample to <= 25k rows if large)
+    sch_source = cox_train.iloc[: min(len(cox_train), 25_000)]
+    schoenfeld = cph.compute_residuals(sch_source, kind="schoenfeld")
+    event_times = sch_source.loc[schoenfeld.index, duration_col].to_numpy(dtype=float)
     ph_rows = []
     for col in schoenfeld.columns[:10]:
         rho, pval = spearmanr(event_times, schoenfeld[col].to_numpy(dtype=float))

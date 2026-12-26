@@ -169,11 +169,20 @@ def run_churn_track(
         title_prefix=title_prefix,
     )
 
-    # Collinearity-aware grouped permutation importance & TreeSHAP
+    # Collinearity-aware grouped permutation importance (cap evaluation slice at 25k rows on 970k KKBox)
+    if len(X_test) > 25_000:
+        rng_perm = np.random.default_rng(split_cfg.random_state)
+        perm_slice = rng_perm.choice(len(X_test), size=25_000, replace=False)
+        X_perm_eval = X_test.iloc[perm_slice].reset_index(drop=True)
+        y_perm_eval = y_test[perm_slice]
+    else:
+        X_perm_eval = X_test
+        y_perm_eval = y_test
+
     perm_df = grouped_permutation_importance(
         model=suite.selected_model,
-        X_test=X_test,
-        y_test=y_test,
+        X_test=X_perm_eval,
+        y_test=y_perm_eval,
         feature_groups=_feature_groups_for(dataset),
         n_repeats=10,
         random_state=split_cfg.random_state,
@@ -192,14 +201,19 @@ def run_churn_track(
         title_prefix=title_prefix,
     )
 
-    # Persist scored test customers table for Streamlit customer-level drill-down
-    scored_customers = splits.test[[dataset.id_col, dataset.target_col, dataset.duration_col, dataset.monthly_revenue_col]].copy()
-    scored_customers["churn_prob"] = p_test_selected
-    scored_customers["remaining_clv_36m"] = surv.test_remaining_clv
-    scored_customers["targeted_static_policy"] = (p_test_selected >= val_opt_threshold).astype(int)
+    # Persist scored test customers table for Streamlit customer-level drill-down (cap at 5,000 rows for Git size)
+    max_saved_rows = min(5_000, len(splits.test))
+    scored_customers = splits.test.iloc[:max_saved_rows][
+        [dataset.id_col, dataset.target_col, dataset.duration_col, dataset.monthly_revenue_col]
+    ].copy()
+    p_sub = p_test_selected[:max_saved_rows]
+    clv_sub = surv.test_remaining_clv[:max_saved_rows]
+    scored_customers["churn_prob"] = p_sub
+    scored_customers["remaining_clv_36m"] = clv_sub
+    scored_customers["targeted_static_policy"] = (p_sub >= val_opt_threshold).astype(int)
     scored_customers["expected_net_benefit_dynamic"] = (
-        p_test_selected * econ_cfg.save_rate * (surv.test_remaining_clv - econ_cfg.offer_cost)
-        - (1.0 - p_test_selected) * econ_cfg.offer_cost
+        p_sub * econ_cfg.save_rate * (clv_sub - econ_cfg.offer_cost)
+        - (1.0 - p_sub) * econ_cfg.offer_cost
     )
     scored_customers["top_shap_drivers"] = [
         json.dumps(local_drivers[i], default=str) if i < len(local_drivers) else "[]"

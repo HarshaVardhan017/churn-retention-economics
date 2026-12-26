@@ -32,27 +32,48 @@ def _resolve_kkbox_file(kkbox_dir: Path, candidates: tuple[str, ...]) -> str:
     raise FileNotFoundError(f"None of {candidates} found in {kkbox_dir}")
 
 
+def _resolve_kkbox_file_list(kkbox_dir: Path, candidates: tuple[str, ...]) -> str:
+    """Return DuckDB list literal of ALL matching files (e.g. v1 base + v2 March supplement)."""
+    found = [(kkbox_dir / name).as_posix() for name in candidates if (kkbox_dir / name).exists()]
+    if not found:
+        raise FileNotFoundError(f"None of {candidates} found in {kkbox_dir}")
+    quoted = ", ".join(f"'{p}'" for p in found)
+    return f"[{quoted}]"
+
+
 def build_kkbox_features_duckdb(
     kkbox_dir: Path,
     cutoff_date: int = 20170228,
     is_real_kaggle: bool = False,
+    memory_limit: str = "7GB",
 ) -> PreparedDataset:
     """Aggregate multi-million-row KKBox relational logs in DuckDB with strict temporal cutoff.
+
+    Handles both single-file logs AND the official Kaggle WSDM split where `transactions.csv` /
+    `user_logs.csv` hold history up to 2017-02-28 while `transactions_v2.csv` / `user_logs_v2.csv`
+    contain the March 2017 supplement.
 
     Point-in-time invariance guarantee:
     Every `transactions` row with `transaction_date > cutoff_date` and every `user_logs`
     row with `date > cutoff_date` is excluded inside SQL BEFORE aggregation.
     """
+    has_train_v2 = (kkbox_dir / "train_v2.csv").exists()
     train_path = _resolve_kkbox_file(kkbox_dir, ("train_v2.csv", "train.csv"))
+    if not has_train_v2 and cutoff_date == 20170228:
+        # Original `train.csv` predicts Feb 2017 churn, so snapshot cutoff is Jan 31, 2017
+        cutoff_date = 20170131
+
     members_path = _resolve_kkbox_file(kkbox_dir, ("members_v3.csv", "members.csv"))
-    tx_path = _resolve_kkbox_file(kkbox_dir, ("transactions_v2.csv", "transactions.csv"))
-    logs_path = _resolve_kkbox_file(kkbox_dir, ("user_logs_v2.csv", "user_logs.csv"))
+    tx_paths_sql = _resolve_kkbox_file_list(kkbox_dir, ("transactions.csv", "transactions_v2.csv"))
+    logs_paths_sql = _resolve_kkbox_file_list(kkbox_dir, ("user_logs.csv", "user_logs_v2.csv"))
 
     cutoff_str = f"{str(cutoff_date)[:4]}-{str(cutoff_date)[4:6]}-{str(cutoff_date)[6:8]}"
+    min_log_dt = pd.Timestamp(cutoff_str) - pd.Timedelta(days=91)
+    min_log_int = int(min_log_dt.strftime("%Y%m%d"))
 
     query = f"""
     WITH cutoff AS (
-        SELECT DATE '{cutoff_str}' AS cutoff_dt, {int(cutoff_date)} AS cutoff_int
+        SELECT DATE '{cutoff_str}' AS cutoff_dt, {int(cutoff_date)} AS cutoff_int, {min_log_int} AS min_log_int
     ),
     tx_clean AS (
         SELECT
@@ -63,9 +84,9 @@ def build_kkbox_features_duckdb(
             CAST(t.actual_amount_paid AS DOUBLE) AS actual_amount_paid,
             CAST(t.is_auto_renew AS INTEGER) AS is_auto_renew,
             CAST(t.is_cancel AS INTEGER) AS is_cancel,
-            STRPTIME(CAST(t.transaction_date AS VARCHAR), '%Y%m%d')::DATE AS tx_dt,
-            STRPTIME(CAST(t.membership_expire_date AS VARCHAR), '%Y%m%d')::DATE AS exp_dt
-        FROM read_csv_auto('{tx_path}') t, cutoff c
+            TRY_STRPTIME(CAST(t.transaction_date AS VARCHAR), '%Y%m%d')::DATE AS tx_dt,
+            TRY_STRPTIME(CAST(t.membership_expire_date AS VARCHAR), '%Y%m%d')::DATE AS exp_dt
+        FROM read_csv_auto({tx_paths_sql}, union_by_name=true) t, cutoff c
         WHERE CAST(t.transaction_date AS INTEGER) <= c.cutoff_int
     ),
     tx_agg AS (
@@ -94,8 +115,8 @@ def build_kkbox_features_duckdb(
     logs_clean AS (
         SELECT
             l.msno,
-            STRPTIME(CAST(l.date AS VARCHAR), '%Y%m%d')::DATE AS log_dt,
-            DATE_DIFF('day', STRPTIME(CAST(l.date AS VARCHAR), '%Y%m%d')::DATE, c.cutoff_dt) AS days_ago,
+            TRY_STRPTIME(CAST(l.date AS VARCHAR), '%Y%m%d')::DATE AS log_dt,
+            DATE_DIFF('day', TRY_STRPTIME(CAST(l.date AS VARCHAR), '%Y%m%d')::DATE, c.cutoff_dt) AS days_ago,
             CAST(l.num_25 AS DOUBLE) AS num_25,
             CAST(l.num_50 AS DOUBLE) AS num_50,
             CAST(l.num_75 AS DOUBLE) AS num_75,
@@ -103,8 +124,10 @@ def build_kkbox_features_duckdb(
             CAST(l.num_100 AS DOUBLE) AS num_100,
             CAST(l.num_unq AS DOUBLE) AS num_unq,
             GREATEST(CAST(l.total_secs AS DOUBLE), 0.0) AS total_secs
-        FROM read_csv_auto('{logs_path}') l, cutoff c
-        WHERE CAST(l.date AS INTEGER) <= c.cutoff_int
+        FROM read_csv_auto({logs_paths_sql}, union_by_name=true) l, cutoff c
+        WHERE CAST(l.date AS INTEGER) >= c.min_log_int
+          AND CAST(l.date AS INTEGER) <= c.cutoff_int
+          AND l.msno IN (SELECT msno FROM read_csv_auto('{train_path}'))
     ),
     logs_agg AS (
         SELECT
@@ -192,8 +215,13 @@ def build_kkbox_features_duckdb(
     LEFT JOIN logs_agg lg ON tr.msno = lg.msno
     """
 
+    tmp_dir = (kkbox_dir / "_duckdb_tmp")
+    tmp_dir.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(database=":memory:")
     try:
+        con.execute(f"SET memory_limit = '{memory_limit}';")
+        con.execute(f"SET temp_directory = '{tmp_dir.as_posix()}';")
+        con.execute("SET preserve_insertion_order = false;")
         df = con.execute(query).df()
     finally:
         con.close()
