@@ -23,11 +23,11 @@
         "model": "logreg_unweighted",
         "roc_auc": 0.8608153142679996,
         "pr_auc": 0.6807777108607003,
-        "brier": 0.13007320714514892,
-        "log_loss": 0.4007855838836428,
-        "ece": 0.03340060759308958,
+        "brier": 0.13007320714515305,
+        "log_loss": 0.40078558388365565,
+        "ece": 0.03340060759315786,
         "top_decile_lift": 2.8589335153790723,
-        "mean_predicted_prob": 0.2716277702433895,
+        "mean_predicted_prob": 0.2716277702433824,
         "actual_churn_rate": 0.2654364797728886
       },
       {
@@ -58,7 +58,7 @@
         "pr_auc": 0.6751799861137273,
         "brier": 0.13184492490893546,
         "log_loss": 0.407752495663183,
-        "ece": 0.010698168858594587,
+        "ece": 0.010698168858594578,
         "top_decile_lift": 2.9658095346455795,
         "mean_predicted_prob": 0.26544133703461376,
         "actual_churn_rate": 0.2654364797728886
@@ -67,11 +67,11 @@
     "test_metrics_selected": {
       "roc_auc": 0.8319822263556278,
       "pr_auc": 0.6209003052571576,
-      "brier": 0.14160206591377275,
-      "log_loss": 0.4310518037020891,
-      "ece": 0.023025213277013193,
+      "brier": 0.1416020659137767,
+      "log_loss": 0.4310518037020949,
+      "ece": 0.023025213276993056,
       "top_decile_lift": 2.6719004816626843,
-      "mean_predicted_prob": 0.26942380304806246,
+      "mean_predicted_prob": 0.26942380304805935,
       "actual_churn_rate": 0.2654364797728886
     },
     "test_metrics_balanced_weights": {
@@ -107,8 +107,8 @@
       ],
       "profit_per_customer_scored": 18.364088005677786,
       "uncalibrated_balanced_weights_profit_at_bayes_cutoff": 23255.0,
-      "dynamic_survival_clv_policy_profit": 65165.72824610802,
-      "uniform_cutoff_under_heterogeneous_clv_profit": 61054.35617870092
+      "dynamic_survival_clv_policy_profit": 65165.72824610791,
+      "uniform_cutoff_under_heterogeneous_clv_profit": 61054.3561787008
     },
     "sensitivity_144_cells": {
       "total_cells": 144,
@@ -121,132 +121,132 @@
       "cox_c_index_test": 0.8957980154155647,
       "logrank_stat": 1872.5702502585934,
       "logrank_p_value": 0.0,
-      "median_remaining_clv_36m": 854.2104664644176,
-      "mean_remaining_clv_36m": 966.98530743637,
+      "median_remaining_clv_36m": 854.2104664644178,
+      "mean_remaining_clv_36m": 966.9853074363697,
       "top_hazard_ratios": [
         {
           "covariate": "TotalCharges",
-          "coef": -0.956010459161888,
-          "hazard_ratio": 0.38442350398168995,
-          "hr_ci_lower": 0.35358696530768774,
-          "hr_ci_upper": 0.4179493163300364,
-          "z": -22.409115211162643,
-          "p_value": 3.207469617305548e-111
+          "coef": -0.9560104591618886,
+          "hazard_ratio": 0.3844235039816897,
+          "hr_ci_lower": 0.35358696530768746,
+          "hr_ci_upper": 0.417949316330036,
+          "z": -22.409115211162682,
+          "p_value": 3.207469617302803e-111
         },
         {
           "covariate": "Contract_Two year",
-          "coef": -1.1759041480805434,
-          "hazard_ratio": 0.30853988778951447,
-          "hr_ci_lower": 0.2569244119639581,
-          "hr_ci_upper": 0.3705247844277273,
-          "z": -12.589390799889202,
-          "p_value": 2.4153019254349716e-36
+          "coef": -1.1759041480805559,
+          "hazard_ratio": 0.30853988778951064,
+          "hr_ci_lower": 0.25692441196395466,
+          "hr_ci_upper": 0.37052478442772313,
+          "z": -12.589390799889264,
+          "p_value": 2.4153019254330606e-36
         },
         {
           "covariate": "Contract_One year",
-          "coef": -0.6895251759477932,
-          "hazard_ratio": 0.5018142859987484,
-          "hr_ci_lower": 0.428889233635665,
-          "hr_ci_upper": 0.5871389577625745,
-          "z": -8.606204809729816,
-          "p_value": 7.551928168646955e-18
+          "coef": -0.689525175947798,
+          "hazard_ratio": 0.501814285998746,
+          "hr_ci_lower": 0.4288892336356626,
+          "hr_ci_upper": 0.5871389577625722,
+          "z": -8.60620480972984,
+          "p_value": 7.5519281686453e-18
         },
         {
           "covariate": "PaymentMethod_Electronic check",
-          "coef": 0.4091213632975618,
-          "hazard_ratio": 1.5054944211661707,
-          "hr_ci_lower": 1.3277685479998877,
-          "hr_ci_upper": 1.7070094449643909,
-          "z": 6.3831622165397315,
-          "p_value": 1.7346797831177606e-10
+          "coef": 0.4091213632975545,
+          "hazard_ratio": 1.5054944211661596,
+          "hr_ci_lower": 1.3277685479998798,
+          "hr_ci_upper": 1.707009444964376,
+          "z": 6.383162216539685,
+          "p_value": 1.7346797831182846e-10
         },
         {
           "covariate": "Partner_Yes",
-          "coef": -0.32271470044367445,
-          "hazard_ratio": 0.7241804332543889,
-          "hr_ci_lower": 0.6464144711285351,
-          "hr_ci_upper": 0.811301917472441,
-          "z": -5.567878061958897,
-          "p_value": 2.57860164842359e-08
+          "coef": -0.3227147004436704,
+          "hazard_ratio": 0.7241804332543919,
+          "hr_ci_lower": 0.6464144711285382,
+          "hr_ci_upper": 0.8113019174724438,
+          "z": -5.567878061958861,
+          "p_value": 2.5786016484241297e-08
         },
         {
           "covariate": "charge_per_service",
-          "coef": 0.18428181618814188,
-          "hazard_ratio": 1.202354618350404,
-          "hr_ci_lower": 1.116126702383728,
-          "hr_ci_upper": 1.2952441915250623,
-          "z": 4.853510015081493,
-          "p_value": 1.212952132925887e-06
+          "coef": 0.1842818161881388,
+          "hazard_ratio": 1.2023546183504001,
+          "hr_ci_lower": 1.1161267023837242,
+          "hr_ci_upper": 1.2952441915250585,
+          "z": 4.853510015081395,
+          "p_value": 1.2129521329264934e-06
         },
         {
           "covariate": "InternetService_Fiber optic",
-          "coef": 0.34660956927610764,
-          "hazard_ratio": 1.414264445272742,
-          "hr_ci_lower": 1.2133440908880637,
-          "hr_ci_upper": 1.648455649294573,
-          "z": 4.433500819850459,
-          "p_value": 9.271515473204492e-06
+          "coef": 0.3466095692761234,
+          "hazard_ratio": 1.4142644452727644,
+          "hr_ci_lower": 1.2133440908880784,
+          "hr_ci_upper": 1.6484556492946054,
+          "z": 4.4335008198505514,
+          "p_value": 9.27151547320052e-06
         },
         {
           "covariate": "PaymentMethod_Mailed check",
-          "coef": 0.292042021888866,
-          "hazard_ratio": 1.339159290459818,
-          "hr_ci_lower": 1.1474027836882525,
-          "hr_ci_upper": 1.5629625713999427,
-          "z": 3.703816714369218,
-          "p_value": 0.0002123797326741705
+          "coef": 0.2920420218888619,
+          "hazard_ratio": 1.3391592904598124,
+          "hr_ci_lower": 1.1474027836882488,
+          "hr_ci_upper": 1.5629625713999344,
+          "z": 3.703816714369193,
+          "p_value": 0.0002123797326741915
         }
       ],
       "ph_schoenfeld_check": [
         {
           "covariate": "SeniorCitizen",
           "spearman_rho_time": -0.16727956083216705,
-          "p_value": 1.758324336921242e-08
+          "p_value": 1.7583243369212405e-08
         },
         {
           "covariate": "MonthlyCharges",
           "spearman_rho_time": 0.4720224702447317,
-          "p_value": 2.841788123928577e-63
+          "p_value": 2.841788123928482e-63
         },
         {
           "covariate": "TotalCharges",
           "spearman_rho_time": 0.2422744346584514,
-          "p_value": 1.9443018949575156e-16
+          "p_value": 1.9443018949575094e-16
         },
         {
           "covariate": "active_service_count",
           "spearman_rho_time": 0.39287161251578817,
-          "p_value": 1.1086521412814635e-42
+          "p_value": 1.1086521412814589e-42
         },
         {
           "covariate": "has_support_or_security",
           "spearman_rho_time": -0.3142821113651341,
-          "p_value": 4.039318091391712e-27
+          "p_value": 4.039318091391658e-27
         },
         {
           "covariate": "charge_per_service",
           "spearman_rho_time": 0.06000643751002952,
-          "p_value": 0.044572715257917665
+          "p_value": 0.04457271525791771
         },
         {
           "covariate": "historical_rate_delta",
           "spearman_rho_time": -0.03743705291852968,
-          "p_value": 0.21039381493421658
+          "p_value": 0.2103938149342168
         },
         {
           "covariate": "gender_Male",
           "spearman_rho_time": -0.29896439811003545,
-          "p_value": 1.4033917542335029e-24
+          "p_value": 1.4033917542335052e-24
         },
         {
           "covariate": "Partner_Yes",
           "spearman_rho_time": -0.22915474754424006,
-          "p_value": 8.009234733498026e-15
+          "p_value": 8.009234733497938e-15
         },
         {
           "covariate": "Dependents_Yes",
           "spearman_rho_time": -0.6638575886290624,
-          "p_value": 2.2863481015343033e-143
+          "p_value": 2.286348101534402e-143
         }
       ]
     },
@@ -354,243 +354,243 @@
     ]
   },
   "kkbox": {
-    "dataset_name": "kkbox_relational_benchmark",
-    "is_real_observational": false,
-    "n_total": 12000,
-    "n_train": 7200,
-    "n_val": 2400,
-    "n_test": 2400,
-    "base_churn_rate": 0.11558333333333333,
-    "selected_model": "logreg_unweighted",
+    "dataset_name": "kkbox_kaggle",
+    "is_real_observational": true,
+    "n_total": 970960,
+    "n_train": 582576,
+    "n_val": 194192,
+    "n_test": 194192,
+    "base_churn_rate": 0.08994191315811156,
+    "selected_model": "lgbm_platt_calibrated",
     "validation_model_comparison": [
       {
         "model": "logreg_unweighted",
-        "roc_auc": 0.7911194136114293,
-        "pr_auc": 0.36559911063679146,
-        "brier": 0.0878482464235653,
-        "log_loss": 0.2976677568051351,
-        "ece": 0.007713699578395864,
-        "top_decile_lift": 3.381294964028777,
-        "mean_predicted_prob": 0.11768767297693017,
-        "actual_churn_rate": 0.11583333333333333
+        "roc_auc": 0.8291912165874371,
+        "pr_auc": 0.5115767461015821,
+        "brier": 0.05919284491427792,
+        "log_loss": 0.21904994636716216,
+        "ece": 0.004789336706529781,
+        "top_decile_lift": 5.32612891687873,
+        "mean_predicted_prob": 0.0904723720360931,
+        "actual_churn_rate": 0.08994191315811156
       },
       {
         "model": "lgbm_balanced_weights",
-        "roc_auc": 0.7838675336827615,
-        "pr_auc": 0.36696598197900393,
-        "brier": 0.16908107362128064,
-        "log_loss": 0.5057554687490399,
-        "ece": 0.2522465591391178,
-        "top_decile_lift": 3.7050359712230216,
-        "mean_predicted_prob": 0.36778436099980355,
-        "actual_churn_rate": 0.11583333333333333
+        "roc_auc": 0.9047656983694019,
+        "pr_auc": 0.6531758068172957,
+        "brier": 0.11057751126644128,
+        "log_loss": 0.3745172592522339,
+        "ece": 0.21373510963253886,
+        "top_decile_lift": 6.2787977890367666,
+        "mean_predicted_prob": 0.3036770227906504,
+        "actual_churn_rate": 0.08994191315811156
       },
       {
         "model": "lgbm_unweighted",
-        "roc_auc": 0.7884902257270526,
-        "pr_auc": 0.36064230161955446,
-        "brier": 0.0881538380814907,
-        "log_loss": 0.2992461593232719,
-        "ece": 0.006773345182584169,
-        "top_decile_lift": 3.381294964028777,
-        "mean_predicted_prob": 0.11710503340707477,
-        "actual_churn_rate": 0.11583333333333333
+        "roc_auc": 0.9053109886499117,
+        "pr_auc": 0.6695010385203146,
+        "brier": 0.047250249370371526,
+        "log_loss": 0.17395308562046846,
+        "ece": 0.00694242808951659,
+        "top_decile_lift": 6.428797335013573,
+        "mean_predicted_prob": 0.09068223325058382,
+        "actual_churn_rate": 0.08994191315811156
       },
       {
         "model": "lgbm_platt_calibrated",
-        "roc_auc": 0.7884902257270526,
-        "pr_auc": 0.36064230161955446,
-        "brier": 0.0881524875112045,
-        "log_loss": 0.2992243940072281,
-        "ece": 0.006182398310281276,
-        "top_decile_lift": 3.381294964028777,
-        "mean_predicted_prob": 0.11583359274758535,
-        "actual_churn_rate": 0.11583333333333333
+        "roc_auc": 0.9053109886499117,
+        "pr_auc": 0.6695010385203146,
+        "brier": 0.04717495917167364,
+        "log_loss": 0.17314878509214765,
+        "ece": 0.0017701814731405474,
+        "top_decile_lift": 6.428797335013573,
+        "mean_predicted_prob": 0.08996587600991117,
+        "actual_churn_rate": 0.08994191315811156
       }
     ],
     "test_metrics_selected": {
-      "roc_auc": 0.7974173186571009,
-      "pr_auc": 0.3574999798616276,
-      "brier": 0.08738781265872984,
-      "log_loss": 0.29583140878656927,
-      "ece": 0.012269027149097167,
-      "top_decile_lift": 3.32129963898917,
-      "mean_predicted_prob": 0.11810564761603937,
-      "actual_churn_rate": 0.11541666666666667
+      "roc_auc": 0.9055036595313707,
+      "pr_auc": 0.6701128490185208,
+      "brier": 0.047263123437685226,
+      "log_loss": 0.1732600500730295,
+      "ece": 0.0015734675257550192,
+      "top_decile_lift": 6.435095025875195,
+      "mean_predicted_prob": 0.08938210082205551,
+      "actual_churn_rate": 0.08994191315811156
     },
     "test_metrics_balanced_weights": {
-      "roc_auc": 0.7786729833642536,
-      "pr_auc": 0.3222768347152331,
-      "brier": 0.17034101449517625,
-      "log_loss": 0.5100635318068785,
-      "ece": 0.2515305671369738,
-      "top_decile_lift": 2.96028880866426,
-      "mean_predicted_prob": 0.3669472338036404,
-      "actual_churn_rate": 0.11541666666666667
+      "roc_auc": 0.9050332272791037,
+      "pr_auc": 0.6545759168948484,
+      "brier": 0.1100477875043471,
+      "log_loss": 0.3731167710880497,
+      "ece": 0.21304017077794057,
+      "top_decile_lift": 6.266202407313523,
+      "mean_predicted_prob": 0.30298208393605214,
+      "actual_churn_rate": 0.08994191315811156
     },
     "campaign_economics": {
-      "val_locked_threshold": 0.31191919191919193,
+      "val_locked_threshold": 0.26242424242424245,
       "bayes_theoretical_threshold": 0.2702702702702703,
-      "targeted_share": 0.09041666666666667,
-      "precision_at_threshold": 0.391705069124424,
-      "recall_at_threshold": 0.30685920577617326,
-      "model_profit": 4875.0,
+      "targeted_share": 0.09147132734613167,
+      "precision_at_threshold": 0.6089061532398806,
+      "recall_at_threshold": 0.6192602771098134,
+      "model_profit": 1112810.0,
       "model_profit_ci_90": [
-        2624.75,
-        7180.25
+        1088939.0,
+        1136348.25
       ],
-      "blanket_profit": -68755.0,
+      "blanket_profit": -6478390.0,
       "blanket_profit_ci_90": [
-        -73380.0,
-        -63945.0
+        -6517434.25,
+        -6439530.75
       ],
-      "swing_vs_blanket": 73630.0,
+      "swing_vs_blanket": 7591200.0,
       "swing_ci_90": [
-        69495.0,
-        77700.25
+        7563758.75,
+        7617445.0
       ],
-      "profit_per_customer_scored": 2.03125,
-      "uncalibrated_balanced_weights_profit_at_bayes_cutoff": -20890.0,
-      "dynamic_survival_clv_policy_profit": 11600.863920943111,
-      "uniform_cutoff_under_heterogeneous_clv_profit": 11729.620748610683
+      "profit_per_customer_scored": 5.73046263491802,
+      "uncalibrated_balanced_weights_profit_at_bayes_cutoff": -888260.0,
+      "dynamic_survival_clv_policy_profit": 2100010.1068866225,
+      "uniform_cutoff_under_heterogeneous_clv_profit": 2065374.2228368246
     },
     "sensitivity_144_cells": {
       "total_cells": 144,
-      "profitable_cells": 71,
-      "losing_cells": 73,
-      "beats_blanket_cells": 142
+      "profitable_cells": 118,
+      "losing_cells": 26,
+      "beats_blanket_cells": 144
     },
     "survival": {
-      "cox_c_index_train": 0.8125650547663898,
-      "cox_c_index_test": 0.8340440326819442,
-      "logrank_stat": 489.69275570677223,
-      "logrank_p_value": 1.6621301120247433e-108,
-      "median_remaining_clv_36m": 801.407395851796,
-      "mean_remaining_clv_36m": 766.9486145192775,
+      "cox_c_index_train": 0.8809726782787551,
+      "cox_c_index_test": 0.8780529026594504,
+      "logrank_stat": 22174.359609996136,
+      "logrank_p_value": 0.0,
+      "median_remaining_clv_36m": 915.934543616242,
+      "mean_remaining_clv_36m": 893.9536985795175,
       "top_hazard_ratios": [
         {
-          "covariate": "tx_count",
-          "coef": -0.4800605073283837,
-          "hazard_ratio": 0.618745952008957,
-          "hr_ci_lower": 0.5779393753826353,
-          "hr_ci_upper": 0.6624337593783085,
-          "z": -13.790990632628835,
-          "p_value": 2.887671098387814e-43
-        },
-        {
-          "covariate": "cumulative_spend",
-          "coef": -0.22315085299077775,
-          "hazard_ratio": 0.7999941586800714,
-          "hr_ci_lower": 0.754629256324751,
-          "hr_ci_upper": 0.8480861940592698,
-          "z": -7.492013592015945,
-          "p_value": 6.782489657969755e-14
-        },
-        {
-          "covariate": "prior_cancel_count",
-          "coef": 0.17246904467650856,
-          "hazard_ratio": 1.1882350378456996,
-          "hr_ci_lower": 1.1299592066020567,
-          "hr_ci_upper": 1.2495163514884373,
-          "z": 6.722009026562625,
-          "p_value": 1.7923584669432115e-11
+          "covariate": "registered_via_4",
+          "coef": 1.2041890293916613,
+          "hazard_ratio": 3.3340541614801658,
+          "hr_ci_lower": 3.092591859754976,
+          "hr_ci_upper": 3.594369272046107,
+          "z": 31.393759101118786,
+          "p_value": 2.4618479911915057e-216
         },
         {
           "covariate": "latest_auto_renew",
-          "coef": -0.15228085851144743,
-          "hazard_ratio": 0.8587470604472157,
-          "hr_ci_lower": 0.8013487994714503,
-          "hr_ci_upper": 0.9202565902802067,
-          "z": -4.3144425969842315,
-          "p_value": 1.6000610132536836e-05
+          "coef": -0.22300318677023692,
+          "hazard_ratio": 0.8001122995164291,
+          "hr_ci_lower": 0.7846596103726977,
+          "hr_ci_upper": 0.8158693060974497,
+          "z": -22.41187011252632,
+          "p_value": 3.0150644425210407e-111
+        },
+        {
+          "covariate": "registered_via_9",
+          "coef": -0.4564701499292219,
+          "hazard_ratio": 0.6335159196063289,
+          "hr_ci_lower": 0.6048484593683119,
+          "hr_ci_upper": 0.6635421057595225,
+          "z": -19.32022205108117,
+          "p_value": 3.630853278321784e-83
         },
         {
           "covariate": "auto_renew_share",
-          "coef": -0.15228085851144743,
-          "hazard_ratio": 0.8587470604472157,
-          "hr_ci_lower": 0.8013487994714503,
-          "hr_ci_upper": 0.9202565902802067,
-          "z": -4.314442596984231,
-          "p_value": 1.6000610132536897e-05
+          "coef": -0.1828640371198841,
+          "hazard_ratio": 0.832881388991599,
+          "hr_ci_lower": 0.8165214039571123,
+          "hr_ci_upper": 0.8495691659358037,
+          "z": -18.06658129852482,
+          "p_value": 5.842367095145261e-73
         },
         {
-          "covariate": "skip_rate_30d",
-          "coef": 0.08377069364728276,
-          "hazard_ratio": 1.0873795221864182,
-          "hr_ci_lower": 1.0263736041903724,
-          "hr_ci_upper": 1.152011529177101,
-          "z": 2.8436220505183774,
-          "p_value": 0.0044603922549008995
+          "covariate": "latest_payment_method_38",
+          "coef": 0.6168350618987091,
+          "hazard_ratio": 1.8530539501308005,
+          "hr_ci_lower": 1.7326570713402853,
+          "hr_ci_upper": 1.981816828554056,
+          "z": 17.996328687582647,
+          "p_value": 2.0816903914644667e-72
         },
         {
-          "covariate": "completion_rate_30d",
-          "coef": -0.08823397901043081,
-          "hazard_ratio": 0.9155466329648474,
-          "hr_ci_lower": 0.8586544889611568,
-          "hr_ci_upper": 0.9762082978770615,
-          "z": -2.6956008711642023,
-          "p_value": 0.007026180047051947
+          "covariate": "tx_count",
+          "coef": -0.165098965747869,
+          "hazard_ratio": 0.8478097958054688,
+          "hr_ci_lower": 0.8309434933950436,
+          "hr_ci_upper": 0.8650184465936852,
+          "z": -16.103297946891228,
+          "p_value": 2.4186215215467234e-58
         },
         {
-          "covariate": "latest_payment_method_32",
-          "coef": 0.20966299365656588,
-          "hazard_ratio": 1.2332623726733423,
-          "hr_ci_lower": 1.0547378752342451,
-          "hr_ci_upper": 1.4420038528663812,
-          "z": 2.6279339514219275,
-          "p_value": 0.008590519352427295
+          "covariate": "days_to_expiry_at_cutoff",
+          "coef": 0.08158819524741256,
+          "hazard_ratio": 1.085008905993215,
+          "hr_ci_lower": 1.0737494258354192,
+          "hr_ci_upper": 1.0963864545665776,
+          "z": 15.329471083341383,
+          "p_value": 4.859271046748628e-53
+        },
+        {
+          "covariate": "cumulative_spend",
+          "coef": -0.1429873671970643,
+          "hazard_ratio": 0.8667650184979969,
+          "hr_ci_lower": 0.849466451770758,
+          "hr_ci_upper": 0.884415853887751,
+          "z": -13.901664311810933,
+          "p_value": 6.188542915221785e-44
         }
       ],
       "ph_schoenfeld_check": [
         {
           "covariate": "age_clean",
-          "spearman_rho_time": -0.0239991091813101,
-          "p_value": 0.4893776775753543
+          "spearman_rho_time": -0.049658887796523755,
+          "p_value": 2.3199185432952385e-05
         },
         {
           "covariate": "tx_count",
-          "spearman_rho_time": 0.07144401978273537,
-          "p_value": 0.039370287418977155
+          "spearman_rho_time": 0.18062426340186077,
+          "p_value": 2.9695375106979904e-54
         },
         {
           "covariate": "distinct_payment_methods",
-          "spearman_rho_time": -0.6726415014779865,
-          "p_value": 1.1504023786618102e-110
+          "spearman_rho_time": -0.2698617199724918,
+          "p_value": 2.8257076396282837e-121
         },
         {
           "covariate": "auto_renew_share",
-          "spearman_rho_time": 0.4170396623992472,
-          "p_value": 2.4175127286544846e-36
+          "spearman_rho_time": -0.0647896615277089,
+          "p_value": 3.3251003091744304e-08
         },
         {
           "covariate": "latest_auto_renew",
-          "spearman_rho_time": 0.4170396623992472,
-          "p_value": 2.4175127286544846e-36
+          "spearman_rho_time": -0.13765259298881982,
+          "p_value": 5.018733513028191e-32
         },
         {
           "covariate": "latest_plan_days",
-          "spearman_rho_time": 0.5395567778237077,
-          "p_value": 4.968964116873684e-64
+          "spearman_rho_time": -0.46923313951516465,
+          "p_value": 0.0
         },
         {
           "covariate": "prior_cancel_count",
-          "spearman_rho_time": -0.4020852163482431,
-          "p_value": 1.1271259597100706e-33
+          "spearman_rho_time": -0.19486993447362583,
+          "p_value": 5.09220430302627e-63
         },
         {
           "covariate": "cumulative_spend",
-          "spearman_rho_time": 0.3433161397734606,
-          "p_value": 1.993434623990887e-24
+          "spearman_rho_time": 0.3378781203842377,
+          "p_value": 3.3381288906183723e-193
         },
         {
           "covariate": "avg_discount_ratio",
-          "spearman_rho_time": -0.2961788592070809,
-          "p_value": 2.619705378353922e-18
+          "spearman_rho_time": 0.7599657056133363,
+          "p_value": 0.0
         },
         {
           "covariate": "promo_tx_share",
-          "spearman_rho_time": -0.297697147262112,
-          "p_value": 1.7292725031993092e-18
+          "spearman_rho_time": 0.46144208035129763,
+          "p_value": 0.0
         }
       ]
     },
@@ -598,102 +598,102 @@
       {
         "feature_group": "Auto-Renew Lock-in",
         "columns": "latest_auto_renew, auto_renew_share, latest_payment_method",
-        "auc_drop_mean": 0.14040923629969843,
-        "auc_drop_std": 0.015259770171587222
-      },
-      {
-        "feature_group": "Engagement Volume (7d/30d/90d)",
-        "columns": "hours_7d, hours_30d, hours_90d, active_days_30d, active_days_90d",
-        "auc_drop_mean": 0.06560313295503428,
-        "auc_drop_std": 0.008434193279203809
-      },
-      {
-        "feature_group": "Tenure & Billing Cycles",
-        "columns": "tenure_months, tx_count, cumulative_spend",
-        "auc_drop_mean": 0.036100572890008155,
-        "auc_drop_std": 0.006442171479890362
-      },
-      {
-        "feature_group": "Prior Cancellation History",
-        "columns": "prior_cancel_count",
-        "auc_drop_mean": 0.029220111177051665,
-        "auc_drop_std": 0.0038416978651233872
-      },
-      {
-        "feature_group": "Promo & Discount Dependency",
-        "columns": "avg_discount_ratio, promo_tx_share",
-        "auc_drop_mean": 0.024839007534804402,
-        "auc_drop_std": 0.003039208819838773
-      },
-      {
-        "feature_group": "Track Completion & Skips",
-        "columns": "completion_rate_30d, skip_rate_30d, avg_unique_tracks_30d",
-        "auc_drop_mean": 0.015497618484842745,
-        "auc_drop_std": 0.002140465436054973
+        "auc_drop_mean": 0.16932333185451548,
+        "auc_drop_std": 0.0019705449849743073
       },
       {
         "feature_group": "Plan Length & Expiry Window",
         "columns": "latest_plan_days, days_to_expiry_at_cutoff",
-        "auc_drop_mean": 0.00035522921551979226,
-        "auc_drop_std": 0.00031713420021680413
+        "auc_drop_mean": 0.08052125022376852,
+        "auc_drop_std": 0.001378960664648693
+      },
+      {
+        "feature_group": "Tenure & Billing Cycles",
+        "columns": "tenure_months, tx_count, cumulative_spend",
+        "auc_drop_mean": 0.03421001938029748,
+        "auc_drop_std": 0.0008852542752829096
+      },
+      {
+        "feature_group": "Prior Cancellation History",
+        "columns": "prior_cancel_count",
+        "auc_drop_mean": 0.02724743541846656,
+        "auc_drop_std": 0.001290189220642034
+      },
+      {
+        "feature_group": "Engagement Volume (7d/30d/90d)",
+        "columns": "hours_7d, hours_30d, hours_90d, active_days_30d, active_days_90d",
+        "auc_drop_mean": 0.006467472816992381,
+        "auc_drop_std": 0.0008660749658002459
       },
       {
         "feature_group": "Engagement Decay & Recency",
         "columns": "engagement_decay_ratio, short_term_velocity_7d_30d, days_since_last_listen",
-        "auc_drop_mean": 0.0003093163920682374,
-        "auc_drop_std": 0.0014921545923462633
+        "auc_drop_mean": 0.005744757979779136,
+        "auc_drop_std": 0.0007550789350140895
+      },
+      {
+        "feature_group": "Promo & Discount Dependency",
+        "columns": "avg_discount_ratio, promo_tx_share",
+        "auc_drop_mean": 0.001478764369829011,
+        "auc_drop_std": 0.00016724998673186173
+      },
+      {
+        "feature_group": "Track Completion & Skips",
+        "columns": "completion_rate_30d, skip_rate_30d, avg_unique_tracks_30d",
+        "auc_drop_mean": 9.917808858895815e-05,
+        "auc_drop_std": 3.5357565262637994e-05
       }
     ],
     "top_shap_features": [
       {
-        "feature": "auto_renew_share",
-        "mean_abs_shap": 0.5501263036385671,
-        "mean_signed_shap": 0.0018711378818120745
-      },
-      {
-        "feature": "tenure_months",
-        "mean_abs_shap": 0.2696994374455118,
-        "mean_signed_shap": -0.011423741428111745
-      },
-      {
-        "feature": "prior_cancel_count",
-        "mean_abs_shap": 0.21219964475801525,
-        "mean_signed_shap": -0.014732029731543203
-      },
-      {
-        "feature": "completion_rate_30d",
-        "mean_abs_shap": 0.18838680308051464,
-        "mean_signed_shap": -0.012479838858639411
-      },
-      {
-        "feature": "hours_30d",
-        "mean_abs_shap": 0.1283083660362407,
-        "mean_signed_shap": 0.01662596849762972
-      },
-      {
         "feature": "latest_auto_renew",
-        "mean_abs_shap": 0.08012555549143614,
-        "mean_signed_shap": 0.0005308327120893227
+        "mean_abs_shap": 0.46553327634271663,
+        "mean_signed_shap": 0.01592894826786919
       },
       {
-        "feature": "hours_90d",
-        "mean_abs_shap": 0.07717349715294802,
-        "mean_signed_shap": -0.004296469549823301
-      },
-      {
-        "feature": "active_days_90d",
-        "mean_abs_shap": 0.0589602146564851,
-        "mean_signed_shap": 0.005316376216454898
-      },
-      {
-        "feature": "tx_count",
-        "mean_abs_shap": 0.05643592413810141,
-        "mean_signed_shap": 0.00163464099761238
+        "feature": "monthly_revenue",
+        "mean_abs_shap": 0.27689542767484737,
+        "mean_signed_shap": 0.03326321724549399
       },
       {
         "feature": "days_to_expiry_at_cutoff",
-        "mean_abs_shap": 0.055284283778782584,
-        "mean_signed_shap": 0.0014534233209923348
+        "mean_abs_shap": 0.22717697810159673,
+        "mean_signed_shap": -0.04904417567104124
+      },
+      {
+        "feature": "prior_cancel_count",
+        "mean_abs_shap": 0.22144062330564215,
+        "mean_signed_shap": -0.01634359138809516
+      },
+      {
+        "feature": "auto_renew_share",
+        "mean_abs_shap": 0.1740089990421625,
+        "mean_signed_shap": 0.005145935607007952
+      },
+      {
+        "feature": "days_since_last_listen",
+        "mean_abs_shap": 0.12925545828023785,
+        "mean_signed_shap": -0.005088909792808557
+      },
+      {
+        "feature": "tx_count",
+        "mean_abs_shap": 0.11726459521302639,
+        "mean_signed_shap": 0.006262412443518836
+      },
+      {
+        "feature": "hours_7d",
+        "mean_abs_shap": 0.10693244251533063,
+        "mean_signed_shap": -0.0011044204165480233
+      },
+      {
+        "feature": "latest_payment_method",
+        "mean_abs_shap": 0.10403501612245115,
+        "mean_signed_shap": 0.05297300487009533
+      },
+      {
+        "feature": "cumulative_spend",
+        "mean_abs_shap": 0.09158834836893595,
+        "mean_signed_shap": 0.005449845328158928
       }
     ]
   },

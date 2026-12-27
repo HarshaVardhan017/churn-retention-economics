@@ -21,21 +21,21 @@ This repository combines four pillars that are usually siloed across separate pr
 *(Assumed baseline unit economics: static retained value $V = \$500$, offer redemption cost $C_{\text{offer}} = \$50$, save rate $r_{\text{save}} = 30\% \implies$ theoretical Bayes cutoff $p^* = 27.03\%$. Thresholds were locked on the 20% validation split before touching the 20% test split.)*
 
 <!-- BENCHMARK_TABLE_START -->
-| Metric (Held-Out 20% Test Split) | Track A: Real IBM Telco (`n = 7,043`) | Track B: KKBox DuckDB Relational Logs (`n = 12,000`)* |
+| Metric (Held-Out 20% Test Split) | Track A: Real IBM Telco (`n = 7,043`) | Track B: Official Kaggle WSDM KKBox (`n = 970,960`) |
 | --- | --- | --- |
-| Base churn rate | **26.5%** | **11.6%** |
-| ROC-AUC / PR-AUC | **0.832** / **0.621** | **0.797** / **0.357** |
-| Calibration ECE (`selected` vs `class_weight="balanced"`) | **0.023** vs `0.137` (**6x lower error**) | **0.012** vs `0.252` (**21x lower error**) |
-| Validation-locked cutoff vs Bayes $p^*$ (`0.2703`) | **0.2723** | **0.3119** |
-| **Model-targeted campaign net profit** (90% bootstrap CI) | **+\$25,875** (`+$21,840` to `+$29,876`) | **+\$4,875** (`+$2,625` to `+$7,180`) |
-| Blanket "offer everyone" campaign (90% bootstrap CI) | **−\$1,260** (`−$6,440` to `+$3,920`) | **−\$68,755** (`−$73,380` to `−$63,945`) |
-| **Net profit swing vs blanket** | **+\$27,135** (**\$19.26 / test customer**) | **+\$73,630** (**\$30.68 / test customer**) |
-| Naive `class_weight="balanced"` profit at Bayes cutoff | +\$23,255 | **−\$20,890** |
-| 144-cell stress test (`offer_cost` $\times$ `save_rate`) | Profitable in **102/144**; beats blanket in **142/144** | Profitable in **71/144**; beats blanket in **142/144** |
-| **CoxPH Survival Held-Out C-Index** | **0.896** (median 36m CLV: **\$854**) | **0.834** (median 36m CLV: **\$801**) |
-| **Dynamic Survival-CLV targeting** vs uniform cutoff | **+\$65,166** vs +\$61,054 | **+\$11,601** vs +\$11,730 |
+| Base churn rate | **26.5%** | **9.0%** |
+| ROC-AUC / PR-AUC | **0.832** / **0.621** | **0.906** / **0.670** |
+| Calibration ECE (`selected` vs `class_weight="balanced"`) | **0.023** vs `0.137` (**6x lower error**) | **0.002** vs `0.213` (**135x lower error**) |
+| Validation-locked cutoff vs Bayes $p^*$ (`0.2703`) | **0.2723** | **0.2624** |
+| **Model-targeted campaign net profit** (90% bootstrap CI) | **+\$25,875** (`+$21,840` to `+$29,876`) | **+\$1,112,810** (`+$1,088,939` to `+$1,136,348`) |
+| Blanket "offer everyone" campaign (90% bootstrap CI) | **−\$1,260** (`−$6,440` to `+$3,920`) | **−\$6,478,390** (`−$6,517,434` to `−$6,439,531`) |
+| **Net profit swing vs blanket** | **+\$27,135** (**\$19.26 / test customer**) | **+\$7,591,200** (**\$39.09 / test customer**) |
+| Naive `class_weight="balanced"` profit at Bayes cutoff | +\$23,255 | **−\$888,260** |
+| 144-cell stress test (`offer_cost` $\times$ `save_rate`) | Profitable in **102/144**; beats blanket in **142/144** | Profitable in **118/144**; beats blanket in **144/144** |
+| **CoxPH Survival Held-Out C-Index** | **0.896** (median 36m CLV: **\$854**) | **0.878** (median 36m CLV: **\$916**) |
+| **Dynamic Survival-CLV targeting** vs uniform cutoff | **+\$65,166** vs +\$61,054 | **+\$2,100,010** vs +\$2,065,374 |
 
-*\*Note on Track B data provenance: Run [`notebooks/colab_kkbox_full_benchmark.ipynb`](notebooks/colab_kkbox_full_benchmark.ipynb) on Google Colab (click **Open in Colab** above) to stream and score the full 30 GB / ~970k-subscriber official Kaggle WSDM KKBox archive and automatically update this table.*
+*Track B evaluated on the official **Kaggle WSDM - KKBox's Churn Prediction Challenge** dataset (`n = 970,960` subscribers in `train_v2.csv`, aggregated out-of-core in DuckDB over `members_v3.csv`, `transactions.csv` + `transactions_v2.csv`, and `user_logs.csv` + `user_logs_v2.csv` strictly gated at snapshot `cutoff_date <= 20170228`).*
 <!-- BENCHMARK_TABLE_END -->
 
 ### 2. Real Causal Uplift Track — Kevin Hillstrom 64,000-Customer RCT
@@ -70,11 +70,11 @@ On IBM Telco (26.5% churn), `class_weight="balanced"` predicts a **40.7% mean ch
 ![Hillstrom Uplift Qini](reports/figures/hillstrom_uplift_qini.png)
 
 <!-- KKBOX_FIGURES_START -->
-### WSDM KKBox Out-of-Core DuckDB Diagnostics
-![KKBox Calibration Audit](reports/figures/calibration_audit_kkbox_relational_benchmark.png)
-![KKBox Profit Curve](reports/figures/profit_curve_kkbox_relational_benchmark.png)
-![KKBox Survival and CLV](reports/figures/survival_and_clv_kkbox_relational_benchmark.png)
-![KKBox Feature Drivers](reports/figures/feature_drivers_kkbox_relational_benchmark.png)
+### Official Kaggle WSDM KKBox (30 GB Out-of-Core DuckDB) Diagnostics
+![KKBox Calibration Audit](reports/figures/calibration_audit_kkbox_kaggle.png)
+![KKBox Profit Curve](reports/figures/profit_curve_kkbox_kaggle.png)
+![KKBox Survival and CLV](reports/figures/survival_and_clv_kkbox_kaggle.png)
+![KKBox Feature Drivers](reports/figures/feature_drivers_kkbox_kaggle.png)
 <!-- KKBOX_FIGURES_END -->
 
 ---
